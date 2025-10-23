@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom color for Tailwind */
+:root {
+  --color-coral: 249, 112, 102;
+}
+
+@layer utilities {
+  .bg-coral-100 {
+    background-color: rgba(var(--color-coral), 0.1);
+  }
+  .text-coral-600 {
+    color: rgba(var(--color-coral), 1);
+  }
+  
+  /* Hide scrollbar for carousel */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar { 
+    display: none;  /* Safari and Chrome */
+  }
+}
+
+/* Additional Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply text-gray-800 font-sans;
+}
+
+.container {
+  @apply mx-auto px-4;
+}
+
+/* Enhanced carousel styles */
+.carousel-container {
+  scroll-snap-type: x mandatory;
+}
+
+.carousel-item {
+  scroll-snap-align: start;
+}
+
+/* Smooth scrolling for touch devices */
+@supports (-webkit-overflow-scrolling: touch) {
+  .scrollbar-hide {
+    -webkit-overflow-scrolling: touch;
+  }
+}
